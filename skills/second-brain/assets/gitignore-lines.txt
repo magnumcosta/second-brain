@@ -1,0 +1,8 @@
+# Vault Obsidian {{VAULT}} — o cofre é versionado, mas o estado de UI não
+{{VAULT}}/.obsidian/workspace.json
+{{VAULT}}/.obsidian/workspace-mobile.json
+{{VAULT}}/.obsidian/workspaces.json
+{{VAULT}}/.obsidian/bookmarks.json
+{{VAULT}}/.obsidian/cache
+{{VAULT}}/.trash/
+{{VAULT}}/**/.DS_Store
