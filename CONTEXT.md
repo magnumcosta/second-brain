@@ -1,59 +1,59 @@
 # Second Brain
 
-Glossário de quem mantém a skill `second-brain`. Define os termos usados no `SKILL.md`, nos templates e na documentação, para que todos tenham o mesmo sentido. Não faz parte da pasta instalável: o agente que usa a skill não lê este arquivo.
+Glossary for maintainers of the `second-brain` skill. Defines terms used in `SKILL.md`, templates, and documentation so everyone has the same meaning. Not part of the installable folder: agents using the skill do not read this file.
 
-A skill é agnóstica de projeto. Instala um second brain em qualquer repositório — um vault Obsidian versionado mais o protocolo no `AGENTS.md` que manda o agente consultá-lo antes do código — e destila nele, em rodadas, o conhecimento de `docs/`, `wiki/`, READMEs e ADRs.
+The skill is project-agnostic. It installs a second brain in any repository — a versioned Obsidian vault plus the `AGENTS.md` protocol telling the agent to consult it before the code — and distills knowledge from `docs/`, `wiki/`, READMEs, and ADRs into it, round by round.
 
 ## Language
 
 **Second brain**:
-O vault mais o protocolo no `AGENTS.md` que manda o agente consultá-lo antes de procurar no código.
-_Avoid_: base de conhecimento, wiki, knowledge base
+The vault plus the `AGENTS.md` protocol that tells the agent to consult it before searching the code.
+_Avoid_: knowledge base, wiki
 
 **Vault**:
-A pasta na raiz do repositório cujo nome começa com `2_brain`, aberta como cofre no Obsidian e versionada no git. O nome sugerido é `2_brain_<slug>`; o prefixo `2_brain` é obrigatório, porque é por ele que a skill detecta um vault existente.
-_Avoid_: cofre (só em prosa), pasta do brain
+The folder at the repository root whose name starts with `2_brain`, opened as a vault in Obsidian and versioned in git. The suggested name is `2_brain_<slug>`; the `2_brain` prefix is mandatory because the skill uses it to detect an existing vault.
+_Avoid_: archive, brain folder
 
-**Árvore de conhecimento**:
-A estrutura que a skill cria dentro do vault: `00-Mapa/`, as pastas de módulo `NN-Nome/` com seus índices e os mapas. Não inclui notas de conteúdo.
-_Avoid_: hierarquia, estrutura de pastas
+**Knowledge tree**:
+The structure the skill creates inside the vault: `00-Map/`, module folders `NN-Name/` with their indexes and maps. Does not include content notes.
+_Avoid_: hierarchy, folder structure
 
-**Esqueleto**:
-A árvore de conhecimento com todos os módulos em `status: pendente`.
-_Avoid_: scaffold, template do vault
+**Skeleton**:
+The knowledge tree with all modules in `status: pending`.
+_Avoid_: scaffold, vault template
 
-**Módulo**:
-Uma pasta `NN-Nome/` do vault, organizada por domínio e não por camada de código, com uma nota-índice homônima.
-_Avoid_: seção, categoria, pasta temática
+**Module**:
+An `NN-Name/` folder in the vault, organized by domain not by code layer, with a matching index note.
+_Avoid_: section, category, topic folder
 
-**Mapa**:
-Uma das duas notas de navegação do vault: o Mapa do Conhecimento (índice geral dos módulos) ou o Mapa das fontes (cobertura de `docs/` e demais fontes).
-_Avoid_: MOC solto, índice geral
+**Map**:
+One of the two vault navigation notes: the Knowledge Map (general index of modules) or the Source Map (coverage of `docs/` and other sources).
+_Avoid_: loose MOC, general index
 
-**Fonte**:
-Um arquivo do repositório (documento, ADR, README) do qual uma nota é ou será destilada, citado em caminho relativo à raiz do repo. Nunca é copiado para o vault.
-_Avoid_: origem, referência
+**Source**:
+A repository file (document, ADR, README) from which a note is or will be distilled, cited by path relative to the repo root. Never copied into the vault.
+_Avoid_: origin, reference
 
 **Status**:
-Contrato de confiabilidade no frontmatter de uma nota, de lista fechada em português (`implementado`, `pendente`, `superado`...). Os valores nunca são traduzidos, porque a destilação e o bloco os leem.
-_Avoid_: estado, situação
+A reliability contract in a note's frontmatter, from a closed list in English (`implemented`, `pending`, `superseded`...). The values are never translated because distillation and the block read them.
+_Avoid_: state, situation
 
-**Bloco**:
-O trecho do `AGENTS.md` entre os marcadores `<!-- second-brain:start -->` e `<!-- second-brain:end -->`. É a instrução de uso do vault que os agentes leem a cada sessão. A skill o acrescenta na instalação sem tocar no resto do arquivo; se os marcadores já existem, troca só o trecho entre eles.
-_Avoid_: seção do protocolo, snippet
+**Block**:
+The section of `AGENTS.md` between markers `<!-- second-brain:start -->` and `<!-- second-brain:end -->`. It is the vault usage instruction agents read on each session. The skill adds it on installation without touching the rest of the file; if the markers already exist, it replaces only the section between them.
+_Avoid_: protocol section, snippet
 
-**Instalar**:
-A primeira fase da skill: criar o esqueleto, o gitignore e o bloco num repositório que ainda não tem vault. Acontece uma vez. Se o vault já existe, a skill não reinstala nada e vai direto à destilação.
-_Avoid_: init, setup, bootstrap, completar
+**Install**:
+The skill's first phase: create the skeleton, gitignore, and block in a repository that does not yet have a vault. Happens once. If the vault already exists, the skill does not reinstall anything and goes straight to distillation.
+_Avoid_: init, setup, bootstrap, complete
 
-**Destilar**:
-A segunda fase da skill: ler uma fonte e escrever dela notas curtas e ligadas, só com o que a fonte diz, com o `status:` conferido no código que ela cita.
-_Avoid_: resumir, importar, migrar docs
+**Distill**:
+The skill's second phase: read a source and write short, linked notes from it, only what the source says, with `status:` checked against the code it cites.
+_Avoid_: summarize, import, migrate docs
 
-**Rodada**:
-Uma unidade da destilação: um lote pequeno de fontes (até 5 arquivos ou cerca de 100 KB), destilado e registrado nos mapas. Termina com o vault consistente, para que se possa parar e retomar.
-_Avoid_: lote (só em prosa), etapa, iteração
+**Round**:
+A unit of distillation: a small batch of sources (up to 5 files or ~100 KB), distilled and recorded in the maps. Ends with a consistent vault so work can stop and resume.
+_Avoid_: batch (only in prose), phase, iteration
 
-**Uso diário**:
-Consultar e atualizar o vault durante o trabalho normal. Não passa pela skill: é guiado pelo bloco no `AGENTS.md`.
-_Avoid_: manutenção pela skill
+**Daily use**:
+Consult and update the vault during normal work. Does not go through the skill: guided by the block in `AGENTS.md`.
+_Avoid_: maintenance by the skill

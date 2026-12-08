@@ -1,19 +1,19 @@
 ---
-name: Propor melhoria
-about: Sugira uma melhoria nas instruções, nos templates ou na documentação.
+name: Propose an improvement
+about: Suggest an improvement to instructions, templates, or documentation.
 title: ""
 labels: ""
 assignees: ""
 ---
 
-## Qual problema você quer resolver?
+## What problem do you want to solve?
 
-Descreva um caso de uso concreto.
+Describe a concrete use case.
 
-## Proposta
+## Proposal
 
-Como seria o resultado desejado? Quais alternativas você considerou?
+What would the desired outcome look like? What alternatives did you consider?
 
-## Como verificar
+## How to verify
 
-Qual cenário mostraria que a melhoria funciona?
+What scenario would show the improvement works?

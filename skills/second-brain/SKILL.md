@@ -1,91 +1,91 @@
 ---
 name: second-brain
-description: Use quando o usuário pedir para criar ou instalar o second brain, o vault Obsidian ou a árvore de conhecimento de um projeto, para fazer o AGENTS.md consultar um vault antes do código, ou para destilar docs/, wiki/, READMEs e ADRs em notas — inclusive continuar a destilação de um vault 2_brain* existente.
+description: Use when the user asks to create or install a second brain, the Obsidian vault, or project knowledge tree, to make AGENTS.md consult a vault before code, or to distill docs/, wiki/, READMEs and ADRs into notes — including resuming distillation of an existing 2_brain* vault.
 ---
 
 # second-brain
 
-Instala um second brain num repositório e destila nele o conhecimento de `docs/`, `wiki/`, READMEs e ADRs. Duas fases:
+Installs a second brain in a repository and distills into it the knowledge from `docs/`, `wiki/`, READMEs, and ADRs. Two phases:
 
-1. **Instalação** (passos 0–6, uma vez por repositório): vault Obsidian versionado, `.gitignore` e bloco no `AGENTS.md`. Só estrutura, com módulos `pendente`.
-2. **Destilação em rodadas** (passo 7): as fontes viram notas curtas, com `status:` conferido no código. Retomável: se o vault já existe, a skill vai direto para cá e continua de onde parou.
+1. **Installation** (steps 0–6, once per repository): versioned Obsidian vault, `.gitignore` and block in `AGENTS.md`. Structure only, with modules marked `pending`.
+2. **Distillation in rounds** (step 7): sources become short notes, with `status:` checked against code. Resumable: if the vault already exists, the skill goes straight to this and resumes where it left off.
 
-A consulta e a atualização do vault no dia a dia não passam por esta skill. Quem manda o agente consultar o vault antes do código é o bloco no `AGENTS.md`, que os agentes leem a cada sessão. Por isso a skill **só acrescenta** esse bloco ao `AGENTS.md`: nunca apaga, substitui ou reescreve o que já está lá.
+Consulting and updating the vault in daily work does not go through this skill. The `AGENTS.md` block tells agents to consult the vault before code — agents read this block on every session. So the skill **only adds** this block to `AGENTS.md`: it never deletes, replaces, or rewrites what is already there.
 
-Todos os textos prontos estão em `assets/` (relativo a esta pasta). Copie-os literalmente e troque só os `{{PLACEHOLDERS}}`. Nunca reescreva o texto de um template.
+All ready text is in `assets/` (relative to this folder). Copy it literally and replace only the `{{PLACEHOLDERS}}`. Never rewrite a template's text.
 
-## Passo 0 — Pré-checagem
+## Step 0 — Pre-check
 
-1. Raiz do repo: `git rev-parse --show-toplevel`. Fora de um repo git, pergunte se segue no diretório atual; nesse caso pule o passo 4.
-2. Se existir pasta `2_brain*/` na raiz, **não reinstale nada**: não recrie nem sobrescreva arquivos do vault, do `.gitignore` ou do `AGENTS.md`. Diga "Já existe `<pasta>/`; vou continuar a destilação." e vá direto ao passo 7.
+1. Repository root: `git rev-parse --show-toplevel`. Outside a git repo, ask if work continues in the current directory; if so, skip step 4.
+2. If a `2_brain*/` folder exists at the root, **do not reinstall anything**: do not recreate or overwrite vault files, `.gitignore`, or `AGENTS.md`. Say "An existing `<folder>/` was found; I will continue distillation." and go straight to step 7.
 
-## Passo 1 — Inspecionar e propor
+## Step 1 — Inspect and Propose
 
-Olhe só nomes: diretórios de topo, `apps/`, `packages/`, `services/`, `src/`, manifests, README, `docs/`. **Não leia código.**
+Look at names only: top-level directories, `apps/`, `packages/`, `services/`, `src/`, manifests, README, `docs/`. **Do not read code.**
 
-Proponha e peça confirmação de:
+Propose and ask for confirmation of:
 
-- **Nome legível** do projeto (`{{PROJETO}}`): H1 do README ou nome no manifest; sem eles, o basename da raiz.
-- **Slug**: basename da raiz, minúsculo, sem acento, separadores como `_`. Nome sugerido do vault: `2_brain_<slug>`. É só sugestão: o usuário pode escolher outro nome, desde que comece com `2_brain`, que é o prefixo detectado no passo 0. Se o basename for genérico (`app`, `src`, `t1`), diga isso e sugira um slug a partir do nome legível; o usuário decide.
-- **Módulos**: `01-Arquitetura` e `02-Dominio` sempre, mais até 10 de domínio inferidos (`03-...`). Nome `NN-Nome` em ASCII, sem acento. Por domínio, nunca por camada: sem `Backend/` ou `Frontend/`.
-- **Propósito** (`{{PROPOSITO}}`) de cada módulo: uma frase. Para os fixos: Arquitetura — "Como o sistema está organizado e por quê." Domínio — "Os conceitos centrais do negócio e como se relacionam." Para os inferidos, só o que o nome da pasta garante, sem afirmar comportamento: "Notas sobre `apps/pedidos/`."
+- **Project display name** (`{{PROJECT}}`): H1 from README or name in manifest; without them, the root directory basename.
+- **Slug**: root basename, lowercase, no accents, separators like `_`. Suggested vault name: `2_brain_<slug>`. It is just a suggestion: the user can choose another name, as long as it starts with `2_brain`, the prefix detected in step 0. If the basename is generic (`app`, `src`, `t1`), say so and suggest a slug based on the display name; the user decides.
+- **Modules**: always `01-Architecture` and `02-Domain`, plus up to 10 inferred domain modules (`03-...`). Name as `NN-Name` in ASCII, no accents. By domain, never by code layer: no `Backend/` or `Frontend/`.
+- **Purpose** (`{{PURPOSE}}`) of each module: one sentence. For the fixed ones: Architecture — "How the system is organized and why." Domain — "The core business concepts and how they relate." For inferred ones, only what the folder name guarantees, without asserting behavior: "Notes on `apps/orders/`."
 
-## Passo 2 — Plano e confirmação única
+## Step 2 — Plan and Single Confirmation
 
-Mostre tudo antes de escrever: árvore de arquivos a criar, linhas novas do `.gitignore`, bloco do `AGENTS.md` com o diff da inserção ou da troca. Peça **uma** confirmação.
+Show everything before writing: file tree to create, new `.gitignore` lines, `AGENTS.md` block with insertion or replacement diff. Ask for **one** confirmation.
 
-## Passo 3 — Escrever o vault
+## Step 3 — Write the Vault
 
-Placeholders: `{{VAULT}}` (nome do vault confirmado no passo 1), `{{PROJETO}}`, `{{DATA}}` (AAAA-MM-DD de hoje), `{{NN_NOME}}` (nome da pasta do módulo), `{{PROPOSITO}}`, `{{TAG}}`, `{{TABELA_PASTAS}}`, `{{TABELA_MODULOS}}`, `{{LINHAS_FONTES}}`. Todo `{{...}}` deve sumir: ao final, nenhum pode restar em arquivo criado.
+Placeholders: `{{VAULT}}` (vault name confirmed in step 1), `{{PROJECT}}`, `{{DATE}}` (YYYY-MM-DD today), `{{NN_NAME}}` (module folder name), `{{PURPOSE}}`, `{{TAG}}`, `{{FOLDER_TABLE}}`, `{{MODULE_TABLE}}`, `{{SOURCE_LINES}}`. All `{{...}}` must disappear: at the end, none can remain in any created file.
 
-Ordem fixa: vault → `.gitignore` → `AGENTS.md`. As edições em arquivos compartilhados vêm por último, para que uma falha deixe só um vault apagável.
+Fixed order: vault → `.gitignore` → `AGENTS.md`. Edits to shared files come last, so a failure leaves only a deletable vault.
 
-| Destino em `<vault>/` | Template |
+| Destination in `<vault>/` | Template |
 |---|---|
-| `.obsidian/app.json`, `appearance.json`, `core-plugins.json` | `assets/obsidian/` (cópia) |
-| `.obsidian/graph.json` | `assets/obsidian/graph.json`, preenchendo `colorGroups` |
-| `_assets/.gitkeep` | arquivo vazio |
-| `00-Mapa/00-Mapa.md`, `Mapa do Conhecimento.md`, `Mapa das fontes.md`, `Glossário.md`, `Convenções do vault.md` | `assets/vault/` |
-| `Bem-vindo.md` | `assets/vault/Bem-vindo.md` |
-| `NN-Nome/NN-Nome.md` por módulo | `assets/vault/modulo-indice.md` |
+| `.obsidian/app.json`, `appearance.json`, `core-plugins.json` | `assets/obsidian/` (copy) |
+| `.obsidian/graph.json` | `assets/obsidian/graph.json`, filling `colorGroups` |
+| `_assets/.gitkeep` | empty file |
+| `00-Map/00-Map.md`, `Knowledge Map.md`, `Source Map.md`, `Glossary.md`, `Vault Conventions.md` | `assets/vault/` |
+| `Welcome.md` | `assets/vault/Welcome.md` |
+| `NN-Name/NN-Name.md` per module | `assets/vault/module-index.md` |
 
-- `{{TABELA_PASTAS}}` (Bem-vindo), nesta ordem: `| \`00-Mapa/\` | Índice geral, glossário, convenções e mapa das fontes |`, uma linha `| \`NN-Nome/\` | propósito |` por módulo, e `| \`_assets/\` | Diagramas — **binários, não notas** |`.
-- `{{TABELA_MODULOS}}` (Mapa do Conhecimento): `| [[NN-Nome]] | propósito |` por módulo.
-- `{{TAG}}` do índice: nome do módulo, minúsculo, em kebab-case, sem número nem acento (`05-Notas-Fiscais` → `notas-fiscais`).
-- `graph.json`: grave com indentação de 2 espaços. `colorGroups`: um grupo por pasta, `{"query":"path:NN-Nome","color":{"a":1,"rgb":N}}`. `00-Mapa` = 16777215; módulos, na ordem, ciclam por 5431378, 4239306, 14701138, 5099519, 3055316, 15843935, 12093695, 9019903, 16750592, 10851452, 15277667, 16007990.
-- **Mapa das fontes** (`{{LINHAS_FONTES}}`): rode `git ls-files --cached --others --exclude-standard` (fora de um repo git, use `find` ignorando `.git`, `node_modules`, `venv` e `.venv`) e mantenha as **fontes**: `.md` sob `docs/` e sob `wiki/`; `.md` em qualquer diretório chamado `adr` ou `adrs`, inclusive na raiz; e arquivos `README*` em qualquer nível. Exclua o próprio vault. Uma linha por arquivo, ordenada pelo caminho completo em ordem de bytes: `| \`caminho\` | pendente | — |`. Sem nenhum, deixe só o cabeçalho e remova a linha do placeholder. Na instalação, nunca marque `fonte-viva` nem outro estado: os estados mudam na destilação.
+- `{{FOLDER_TABLE}}` (Welcome), in this order: `| \`00-Map/\` | General index, glossary, conventions and source map |`, one line `| \`NN-Name/\` | purpose |` per module, and `| \`_assets/\` | Diagrams — **binaries, not notes** |`.
+- `{{MODULE_TABLE}}` (Knowledge Map): `| [[NN-Name]] | purpose |` per module.
+- `{{TAG}}` for the index: module name, lowercase, kebab-case, no number or accents (`05-Invoices` → `invoices`).
+- `graph.json`: save with 2-space indentation. `colorGroups`: one group per folder, `{"query":"path:NN-Name","color":{"a":1,"rgb":N}}`. `00-Map` = 16777215; modules, in order, cycle through 5431378, 4239306, 14701138, 5099519, 3055316, 15843935, 12093695, 9019903, 16750592, 10851452, 15277667, 16007990.
+- **Source Map** (`{{SOURCE_LINES}}`): run `git ls-files --cached --others --exclude-standard` (outside a git repo, use `find` ignoring `.git`, `node_modules`, `venv`, and `.venv`) and keep the **sources**: `.md` under `docs/` and under `wiki/`; `.md` in any folder named `adr` or `adrs`, including at root; and `README*` files at any level. Exclude the vault itself. One line per file, sorted by full path in byte order: `| \`path\` | pending | — |`. If none, leave only the header and remove the placeholder line. During installation, never mark `live-source` or any other status: statuses change during distillation.
 
-## Passo 4 — `.gitignore`
+## Step 4 — `.gitignore`
 
-Das linhas de `assets/gitignore-lines.txt`, com `{{VAULT}}` já trocado, acrescente ao fim só as que ainda não existem (compare a linha inteira). Inclua o comentário só se alguma linha entrou. Sem marcadores. Se o arquivo não terminar em quebra de linha, acrescente uma antes; se não existir, crie. Não toque em pastas de ferramentas de agente.
+From the lines in `assets/gitignore-lines.txt`, with `{{VAULT}}` already replaced, add to the end only lines that do not yet exist (compare the whole line). Include the comment only if lines were added. No markers. If the file does not end in a newline, add one before; if it does not exist, create it. Do not touch agent tool folders.
 
-## Passo 5 — `AGENTS.md`
+## Step 5 — `AGENTS.md`
 
-O bloco é a instrução que faz os agentes usarem o vault. Ele é **acrescentado**: o conteúdo que já existe no `AGENTS.md` fica intacto, sem ser apagado, reescrito nem reordenado. Não crie nem edite outros arquivos de instrução de agente.
+The block is the instruction that makes agents use the vault. It is **added**: existing `AGENTS.md` content stays intact, never deleted, rewritten, or reordered. Do not create or edit other agent instruction files.
 
-Use `assets/agents-block.md` com `{{VAULT}}` trocado.
+Use `assets/agents-block.md` with `{{VAULT}}` replaced.
 
-- Arquivo inexistente: crie com `# Project context protocol`, linha em branco, bloco.
-- Já tem um par de marcadores `<!-- second-brain:start -->` … `<!-- second-brain:end -->` (sobra de uma instalação cujo vault foi apagado): troque só esse trecho, marcadores inclusive, pelo bloco novo. Não insira outro. Se os marcadores estiverem duplicados ou fora de ordem, **avise e não altere**.
-- Já tem seção equivalente sem marcadores (título `Second brain` ou o caminho `2_brain`): **avise e não insira**, para não duplicar.
-- Nos demais casos: insira o bloco logo após o primeiro H1 (ou no topo, se não houver H1), com uma linha em branco antes e outra depois.
+- File does not exist: create with `# Project context protocol`, blank line, block.
+- Already has a pair of markers `<!-- second-brain:start -->` … `<!-- second-brain:end -->` (leftover from an installation whose vault was deleted): replace only that section, markers included, with the new block. Do not insert another. If markers are duplicated or out of order, **warn and do not modify**.
+- Already has an equivalent section without markers (heading `Second brain` or path `2_brain`): **warn and do not insert**, to avoid duplication.
+- In all other cases: insert the block right after the first H1 (or at the top if no H1 exists), with a blank line before and after.
 
-## Passo 6 — Relatório
+## Step 6 — Report
 
-Liste cada arquivo criado ou alterado, as linhas que entraram no `.gitignore`, quantas fontes foram semeadas e o que aconteceu com o bloco do `AGENTS.md`: inserido, trocado ou não inserido, e por quê. Diga que a instalação acabou e que o bloco no `AGENTS.md` já faz os agentes consultarem o vault. Então ofereça começar a primeira rodada de destilação (passo 7). Se o usuário preferir parar, diga a frase para retomar: *"continue a destilação do second brain"*.
+List each file created or modified, the lines that entered `.gitignore`, how many sources were seeded, and what happened with the `AGENTS.md` block: inserted, replaced, or not inserted, and why. Say that installation is complete and the block in `AGENTS.md` now makes agents consult the vault. Then offer to start the first distillation round (step 7). If the user prefers to stop, give the phrase to resume: *"continue the second brain distillation"*.
 
-## Passo 7 — Destilar em rodadas
+## Step 7 — Distill in Rounds
 
-Leia `references/destilar.md` (relativo a esta pasta) e siga-o. Ele cobre: atualizar a lista de fontes com documentos novos, montar uma rodada pequena, escrever as notas, conferir o `status:` no código citado, atualizar os mapas e fechar a rodada num estado em que dá para parar e retomar.
+Read `references/distill.md` (relative to this folder) and follow it. It covers: updating the source list with new documents, assembling a small round, writing notes, checking `status:` against cited code, updating maps, and closing the round in a state where work can pause and resume.
 
-## Erros comuns
+## Common Mistakes
 
-- Ler código para propor módulos: a inspeção é só de nomes.
-- Reinstalar ou sobrescrever arquivos num vault existente: com vault presente, a skill vai direto à destilação.
-- Reescrever o texto de um template em vez de copiá-lo.
-- Marcar `fonte-viva` ou `destilado` no Mapa das fontes durante a instalação: tudo nasce `pendente`.
-- Editar `.gitignore` ou `AGENTS.md` antes de o vault estar completo.
-- Apagar, substituir ou reescrever o conteúdo existente do `AGENTS.md`: a skill só acrescenta o bloco.
-- Inserir um segundo bloco quando os marcadores já existem: troque o trecho entre eles.
-- Escrever nota de conteúdo durante a instalação: conteúdo só no passo 7, com `fonte:` e status conferido.
-- Usar a skill para consultar o vault no dia a dia: isso é guiado pelo bloco no `AGENTS.md`.
+- Reading code to propose modules: inspection is names only.
+- Reinstalling or overwriting files in an existing vault: with vault present, the skill goes straight to distillation.
+- Rewriting a template's text instead of copying it.
+- Marking `live-source` or `distilled` in the Source Map during installation: everything starts `pending`.
+- Editing `.gitignore` or `AGENTS.md` before the vault is complete.
+- Deleting, replacing, or rewriting existing `AGENTS.md` content: the skill only adds the block.
+- Inserting a second block when markers already exist: replace the section between them.
+- Writing content notes during installation: content only in step 7, with `source:` and status checked.
+- Using the skill to consult the vault in daily work: that is guided by the block in `AGENTS.md`.

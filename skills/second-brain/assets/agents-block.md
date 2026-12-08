@@ -7,20 +7,20 @@ context and must be used before searching the source code.
 
 ### How to consult it
 
-1. Start from `{{VAULT}}/00-Mapa/Mapa do Conhecimento.md` and
-   `{{VAULT}}/00-Mapa/Mapa das fontes.md`.
+1. Start from `{{VAULT}}/00-Map/Knowledge Map.md` and
+   `{{VAULT}}/00-Map/Source Map.md`.
 2. Follow only the Maps of Content and the notes related to the request.
-3. Use each note's `fonte:` field to locate the actual files you need.
+3. Use each note's `source:` field to locate the actual files you need.
 4. Read and change only the files indicated or directly related to the
    request. Do not sweep the whole repository without need.
-5. Weigh the note's `status:` (`implementado`, `producao`,
-   `parcialmente-implementado`, `planejado`, `aberto`, `resolvido`,
-   `superado`, `em-uso`, `populado`, `pendente`) before treating it as
+5. Weigh the note's `status:` (`implemented`, `production`,
+   `partially-implemented`, `planned`, `open`, `resolved`,
+   `superseded`, `in-use`, `populated`, `pending`) before treating it as
    authoritative — it is a reliability contract, not decoration. A module or
-   note with `pendente` is a declared placeholder, not knowledge: read the
+   note with `pending` is a declared placeholder, not knowledge: read the
    source directly. Do the same for a source's coverage state in
-   `Mapa das fontes.md` (`destilado`, `parcial`, `pendente`, `superado`,
-   `fonte-viva`): it tells you whether the underlying file still needs a direct
+   `Source Map.md` (`distilled`, `partial`, `pending`, `superseded`,
+   `live-source`): it tells you whether the underlying file still needs a direct
    read.
 
 ### When answering or implementing

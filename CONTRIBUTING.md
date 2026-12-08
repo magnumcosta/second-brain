@@ -1,37 +1,37 @@
-# Como contribuir
+# Contributing
 
-Obrigado por ajudar a melhorar a second-brain. Aceitamos contribuições por pull request, incluindo documentação, templates, correções e relatos reproduzíveis de uso.
+Thank you for helping improve second-brain. We accept contributions via pull request, including documentation, templates, fixes, and reproducible usage reports.
 
-## Fluxo
+## Workflow
 
-1. Para mudanças grandes no comportamento, abra uma issue descrevendo o problema e a proposta antes de implementar.
-2. Faça um fork e crie uma branch com nome descritivo.
-3. Faça uma alteração focada. Mantenha a documentação em português e os templates junto da skill.
-4. Execute `python3 scripts/validate.py` na raiz do repositório.
-5. Abra um pull request com o motivo da alteração, o resultado esperado e a verificação realizada.
-6. Responda aos comentários da revisão. A pessoa mantenedora decide sobre a incorporação.
+1. For large behavior changes, open an issue describing the problem and proposal before implementing.
+2. Fork the repo and create a branch with a descriptive name.
+3. Make a focused change. Keep documentation together with the skill and templates.
+4. Run `python3 scripts/validate.py` from the repository root.
+5. Open a pull request with the reason for the change, expected outcome, and verification performed.
+6. Respond to review comments. The maintainer decides whether to merge.
 
-## Ao alterar a skill ou os templates
+## When Modifying the Skill or Templates
 
-- Use os termos definidos em [`CONTEXT.md`](CONTEXT.md), o glossário de quem mantém a skill. Se um termo mudar de sentido, atualize-o lá.
-- Preserve as duas fases: a instalação só escreve estrutura; o conteúdo vem da destilação em rodadas, sempre com `fonte:` e `status:` conferido no código citado.
-- Preserve a retomada: com um vault `2_brain*` existente, a skill nunca reinstala nem sobrescreve, só continua a destilação.
-- Preserve o conteúdo de um `AGENTS.md` existente: a skill só acrescenta o bloco. O uso diário do vault é guiado por esse bloco, não pela skill.
-- Se mudar um placeholder, atualize a instrução correspondente e a validação.
-- Para mudanças de comportamento, use um repositório descartável e relate o cenário e o resultado. Não use dados privados nos exemplos.
-- Verifique que a proposta de alterações aparece antes da escrita no projeto de teste.
-- Teste os casos afetados: vault já existente, `.gitignore` e `AGENTS.md` existentes ou ausentes, `AGENTS.md` com o bloco de uma instalação anterior, retomada com fontes pendentes, documento novo depois da instalação e caminhos com espaços ou acentos.
+- Use terms defined in [`CONTEXT.md`](CONTEXT.md), the glossary for skill maintainers. If a term changes meaning, update it there.
+- Preserve the two phases: installation only writes structure; content comes from distillation in rounds, always with `source:` and `status:` checked against cited code.
+- Preserve resumability: with an existing `2_brain*` vault, the skill never reinstalls or overwrites, only continues distillation.
+- Preserve the content of an existing `AGENTS.md`: the skill only adds the block. Daily vault use is guided by this block, not by the skill.
+- If you change a placeholder, update the corresponding instruction and validation.
+- For behavior changes, use a throwaway repository and report the scenario and result. Do not use private data in examples.
+- Verify that the proposed changes are shown before writing in the test project.
+- Test affected cases: existing vault, existing or missing `.gitignore` and `AGENTS.md`, `AGENTS.md` with a block from a previous installation, resuming with pending sources, new document after installation, and paths with spaces or accents.
 
-A validação automática é estrutural: não executa o agente nem garante o resultado de uma sessão com a skill.
+Automatic validation is structural: it does not run the agent or guarantee the outcome of a skill session.
 
-## Crédito
+## Credit
 
-O histórico dos commits registra a autoria. Ao incorporar contribuições feitas em conjunto, preserve os autores e use trailers `Co-authored-by` quando aplicável, com consentimento para os dados de autoria usados.
+Commit history records authorship. When incorporating jointly authored contributions, preserve the authors and use `Co-authored-by` trailers when applicable, with consent for the authorship data used.
 
-Inclua no seu pull request uma entrada em `CONTRIBUTORS.md` com o nome público ou usuário do GitHub que deseja exibir e uma descrição curta da contribuição. Se preferir não aparecer nessa lista, indique isso no pull request. A manutenção confere a entrada durante a revisão; ela passa a integrar os créditos quando a contribuição é incorporada.
+Include in your pull request an entry in `CONTRIBUTORS.md` with the public name or GitHub username you want displayed and a brief description of the contribution. If you prefer not to appear in this list, say so in the pull request. The maintainer verifies the entry during review; it becomes part of the credits when the contribution is merged.
 
-Documentação, testes, revisão e relatos que levem a melhorias também podem receber crédito. Para contribuições sem commit, a manutenção pode registrar a entrada em um pull request próprio, respeitando a preferência da pessoa.
+Documentation, tests, review, and reports leading to improvements can also receive credit. For contributions without commits, the maintainer can record the entry in a separate pull request, respecting your preference.
 
-## Licença e convivência
+## License and Community
 
-Ao enviar uma contribuição, disponibilize-a sob a licença MIT deste projeto e confirme que tem direito de compartilhá-la. Interaja com respeito e mantenha a discussão focada nas propostas e no trabalho.
+By submitting a contribution, you make it available under the MIT license of this project and confirm you have the right to share it. Interact with respect and keep discussion focused on proposals and work.

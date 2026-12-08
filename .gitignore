@@ -1,4 +1,4 @@
-# Arquivos locais e temporários
+# Local and temporary files
 .DS_Store
 Thumbs.db
 __pycache__/

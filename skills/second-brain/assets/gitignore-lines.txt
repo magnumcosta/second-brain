@@ -1,4 +1,4 @@
-# Vault Obsidian {{VAULT}} — o cofre é versionado, mas o estado de UI não
+# Vault Obsidian {{VAULT}} — the vault is versioned, but UI state is not
 {{VAULT}}/.obsidian/workspace.json
 {{VAULT}}/.obsidian/workspace-mobile.json
 {{VAULT}}/.obsidian/workspaces.json

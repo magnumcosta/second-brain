@@ -1,16 +1,16 @@
-## O que muda e por quê
+## What changes and why
 
-Descreva o problema e o resultado esperado.
+Describe the problem and expected result.
 
-## Como foi verificado
+## How it was verified
 
-Informe o comando executado e, se o comportamento da skill mudou, os cenários testados com um agente em repositório descartável.
+Report the command run and, if skill behavior changed, the scenarios tested with an agent in a throwaway repository.
 
-- [ ] Executei `python3 scripts/validate.py`.
-- [ ] Atualizei as instruções ou os templates relacionados, quando necessário.
-- [ ] Incluí meu crédito em `CONTRIBUTORS.md` ou prefiro não constar da lista.
-- [ ] Tenho direito de compartilhar esta contribuição sob a licença MIT do projeto.
+- [ ] I ran `python3 scripts/validate.py`.
+- [ ] I updated related instructions or templates, where necessary.
+- [ ] I included my credit in `CONTRIBUTORS.md` or prefer not to be listed.
+- [ ] I have the right to share this contribution under the project's MIT license.
 
-## Issue relacionada
+## Related issue
 
-Se houver, vincule a issue correspondente.
+If any, link the corresponding issue.
