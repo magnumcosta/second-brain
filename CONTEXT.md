@@ -1,6 +1,6 @@
 # Second Brain
 
-Glossary for maintainers of the `second-brain` skill. Defines terms used in `SKILL.md`, templates, and documentation so everyone has the same meaning. Not part of the installable folder: agents using the skill do not read this file.
+Glossary for maintainers of the `second-brain` skill. Defines terms used in `SKILL.md`, templates, and documentation so everyone uses them with the same meaning. Not part of the installable folder: agents using the skill do not read this file.
 
 The skill is project-agnostic. It installs a second brain in any repository — a versioned Obsidian vault plus the `AGENTS.md` protocol telling the agent to consult it before the code — and distills knowledge from `docs/`, `wiki/`, READMEs, and ADRs into it, round by round.
 

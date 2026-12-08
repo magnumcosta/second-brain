@@ -12,7 +12,7 @@ Installs a second brain in a repository and distills into it the knowledge from 
 
 Consulting and updating the vault in daily work does not go through this skill. The `AGENTS.md` block tells agents to consult the vault before code — agents read this block on every session. So the skill **only adds** this block to `AGENTS.md`: it never deletes, replaces, or rewrites what is already there.
 
-All ready text is in `assets/` (relative to this folder). Copy it literally and replace only the `{{PLACEHOLDERS}}`. Never rewrite a template's text.
+All template text is in `assets/` (relative to this folder). Copy it literally and replace only the `{{PLACEHOLDERS}}`. Never rewrite a template's text.
 
 ## Step 0 — Pre-check
 

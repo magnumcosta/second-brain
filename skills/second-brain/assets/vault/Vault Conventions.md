@@ -103,9 +103,9 @@ Notes are written by people or by agents that follow these conventions —
 including the `second-brain` skill, which distills sources in rounds and checks
 `status:` against the cited code. Scripts do not write notes.
 
-The mechanical exception is the skeleton: the skill created the module folders
-and pending indexes, and keeps the list of file paths in [[Source Map]], adding
-new documents on each round. These are **mechanical facts** — folder names and
+The mechanical exception is the skeleton: the skill creates the module folders
+and pending indexes, and maintains the list of file paths in [[Source Map]], adding
+new documents in each round. These are **mechanical facts** — folder names and
 paths —, never interpretation. The list sits between the HTML markers
 `<!-- second-brain:sources:start -->` and `<!-- second-brain:sources:end -->`.
 

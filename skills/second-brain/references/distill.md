@@ -31,7 +31,7 @@ For each source in the batch:
 
 1. Read the entire file, or this round's section.
 2. Separate by topic: one note per topic, 2–5 KB, title in natural English. If a note on the same topic already exists, update it instead of creating another.
-3. Write **only what the source says**. What you infer goes marked as inference (`Inference:`). Distill, do not copy: no transcribed paragraphs.
+3. Write **only what the source says**. Mark anything you infer as an inference (`Inference:`). Distill, do not copy: no transcribed paragraphs.
 4. Leave out what is not project knowledge: generic installation, badges, boilerplate.
 5. Frontmatter: `tags` (the first is the module tag), `type` from a closed list, `status` (R4), `source` with the document and code files used in R4, `updated` with today's date.
 6. Wikilinks to related notes and terms, including notes not yet written (backlog). End with `## Related`.
@@ -64,7 +64,7 @@ Open **only** the code files the document cites: path, module, class, function, 
 
 1. Report: notes created and updated, with the status of each; sources and their new states; disagreements found (`open`); how many sources remain.
 2. Suggest committing the round with a message listing vault notes created or updated. Do not make the commit.
-3. If sources remain, ask if the next round should continue. If the user stops, give the phrase to resume: *"continue the second brain distillation"*.
+3. If sources remain, ask whether to proceed to the next round. If the user stops, give the phrase to resume: *"continue the second brain distillation"*.
 4. With no sources left, say distillation is complete and that, from now on, the block in `AGENTS.md` guides vault consultation and updates.
 
 ## Common Mistakes
