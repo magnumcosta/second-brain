@@ -1,23 +1,23 @@
 ---
-name: Relatar problema
-about: Relate um problema reproduzível na skill ou nos templates.
+name: Report a problem
+about: Report a reproducible problem in the skill or templates.
 title: ""
 labels: ""
 assignees: ""
 ---
 
-## Problema
+## Problem
 
-O que aconteceu e o que você esperava?
+What happened and what did you expect?
 
-## Como reproduzir
+## How to reproduce
 
-Descreva o pedido feito ao agente, os passos e a estrutura mínima do projeto. Remova informações privadas.
+Describe the request made to the agent, the steps, and minimal project structure. Remove private information.
 
-## Ambiente
+## Environment
 
-Informe o agente e sua versão, o sistema operacional e o commit ou versão desta skill.
+Report the agent and its version, operating system, and the commit or version of this skill.
 
-## Evidências
+## Evidence
 
-Inclua a saída relevante ou um exemplo mínimo, se possível.
+Include relevant output or a minimal example, if possible.

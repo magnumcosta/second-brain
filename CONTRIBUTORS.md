@@ -1,14 +1,14 @@
-# Créditos
+# Credits
 
-Autor: [Magnum Costa](https://github.com/magnumcosta).
+Author: [Magnum Costa](https://github.com/magnumcosta).
 
-Este projeto reconhece contribuições em instruções, templates, documentação, testes, revisão e relatos que resultem em melhorias.
+This project acknowledges contributions in instructions, templates, documentation, tests, review, and reports leading to improvements.
 
-As contribuições incorporadas ficam registradas no histórico Git. Esta lista oferece espaço para o nome público e o resumo que cada pessoa preferir, conforme o [guia de contribuição](CONTRIBUTING.md).
+Merged contributions are recorded in Git history. This list offers space for the public name and summary each person prefers, as per the [contribution guide](CONTRIBUTING.md).
 
-## Contribuições da comunidade
+## Community Contributions
 
-A lista será preenchida a partir das primeiras contribuições incorporadas. Para participar, acrescente uma linha à tabela no seu pull request; o link do perfil é opcional.
+The list will be filled as the first contributions are merged. To participate, add a line to the table in your pull request; the profile link is optional.
 
-| Pessoa ou perfil | Contribuição |
+| Person or Profile | Contribution |
 | --- | --- |
