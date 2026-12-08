@@ -6,7 +6,7 @@ Thank you for helping improve second-brain. We accept contributions via pull req
 
 1. For large behavior changes, open an issue describing the problem and proposal before implementing.
 2. Fork the repo and create a branch with a descriptive name.
-3. Make a focused change. Keep documentation together with the skill and templates.
+3. Make a focused change. Keep documentation in English and templates alongside the skill.
 4. Run `python3 scripts/validate.py` from the repository root.
 5. Open a pull request with the reason for the change, expected outcome, and verification performed.
 6. Respond to review comments. The maintainer decides whether to merge.

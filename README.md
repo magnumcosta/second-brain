@@ -65,6 +65,8 @@ Large projects do not fit in one session. To continue later, just ask *"continue
 
 ## Installation
 
+> **Upgrading from the Portuguese version:** vaults created with it are not compatible. File names, placeholders, frontmatter fields, status values and Source Map markers are now in English, so the skill cannot resume distilling an older vault until you rename them.
+
 Download or clone this repository. The installable folder is [`skills/second-brain/`](skills/second-brain/): keep `SKILL.md` and the `assets/` and `references/` folders together.
 
 For agents that recognize `~/.agents/skills/`, copy this folder to `~/.agents/skills/second-brain/`. On Linux or macOS, from the repository root:
